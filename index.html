@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lekáreň Jazmín</title>
+<meta name="description" content="Lekáreň Jazmín a zdravotnícke centrum, Železničná 23, Rimavská Sobota. Lekáreň, zdravotnícke potreby a ambulancie pod jednou strechou.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6f2;--card:#fff;--ink:#0f2118;--mute:#56675d;--line:#e1e8e1;--green:#08713d;--deep:#0b3324;--mint:#dcefe2;--r:28px;--gap:16px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1,h2{font-weight:500;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(46px,6.4vw,92px)}
+h2{font-size:clamp(36px,4.8vw,64px)}
+h3{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+img{display:block;max-width:100%}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #4aa3ff;outline-offset:3px}
+.w{width:min(1320px,100% - 2*max(16px,3vw));margin-inline:auto}
+.sec{padding-top:clamp(88px,11vw,168px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:99px;border:0;font-weight:500;text-decoration:none;cursor:pointer;background:var(--ink);color:#fff;transition:background .2s}
+.btn:hover{background:var(--green)}
+.btn.l{background:#fff;color:var(--ink)}.btn.l:hover{background:var(--mint)}
+.btn.s{background:var(--bg);color:var(--ink)}.btn.s:hover{background:var(--mint)}
+.lead{font-size:clamp(19px,1.7vw,23px);line-height:1.45;letter-spacing:-.012em;color:var(--mute);max-width:44ch}
+.cover{width:100%;height:100%;object-fit:cover}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;padding:12px;z-index:30}
+[hidden]{display:none!important}
+
+header{position:sticky;top:12px;z-index:20;margin-top:12px}
+header .bar{display:flex;align-items:center;gap:12px;background:#fff;border-radius:24px;padding:10px 10px 10px 22px;box-shadow:0 1px 2px #0b33240d,0 12px 32px -16px #0b332433}
+.logo{margin-right:auto}.logo img{width:118px;height:auto}
+nav{display:flex}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 15px;font-size:16px;text-decoration:none;border-radius:99px;color:#33463b}
+nav a:hover{background:var(--bg);color:var(--ink)}
+#mb{display:none}
+
+.hero{padding-top:clamp(40px,4.6vw,72px)}
+.hero .top{display:flex;align-items:end;justify-content:space-between;gap:28px 64px;flex-wrap:wrap}
+.hero h1{max-width:9.5ch}
+.hero .lead{max-width:30ch;padding-bottom:.5em}
+.grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);margin-top:clamp(28px,3.2vw,48px)}
+.tile{border-radius:var(--r);overflow:hidden;background:var(--card);padding:clamp(24px,2.4vw,36px)}
+.ph{padding:0;position:relative}
+.grid .ph{min-height:clamp(420px,46vw,640px)}
+.grid .ph img{position:absolute;inset:0;object-position:50% 30%}
+.stack{display:grid;gap:var(--gap);grid-template-rows:1fr auto}
+.dark{background:var(--deep);color:#fff}
+.open{display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.open #now{font-size:clamp(28px,2.9vw,42px);line-height:1.1;letter-spacing:-.035em;font-weight:500;text-wrap:balance}
+.open .lbl{display:flex;align-items:center;gap:10px;color:#b7d0c2}
+.dot{width:9px;height:9px;border-radius:50%;background:#e8937e;flex:none}.on .dot,.dot.on{background:#54d08a}
+.open .btm{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:#b7d0c2}
+.srch label{display:block;font-size:22px;font-weight:500;letter-spacing:-.025em;margin-bottom:14px}
+.field{display:flex;background:var(--bg);border-radius:99px;padding:5px}
+.field input{flex:1;border:0;background:none;padding:0 18px;min-height:46px;border-radius:99px;font-size:16px}
+.field .btn{min-height:46px;padding:0 20px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.quick button,.seg button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;cursor:pointer;font-size:16px}
+.quick button:hover{background:var(--mint);border-color:var(--mint)}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,7vw,112px)}
+.prose>*+*{margin-top:18px}.prose p{max-width:60ch;color:var(--mute)}.prose .lead{color:var(--ink);max-width:36ch}
+.shots{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:var(--gap);margin-top:clamp(40px,5vw,72px)}
+.shots div{border-radius:var(--r);overflow:hidden;height:clamp(260px,32vw,440px)}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 64px;margin-top:var(--gap);padding:clamp(28px,4vw,60px)}
+.sv h3{font-size:clamp(26px,2.6vw,36px);font-weight:500;letter-spacing:-.035em;line-height:1.1}
+.sv .pt{margin-top:28px;width:170px;height:auto;mix-blend-mode:multiply}
+.sv ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.sv li{padding:15px 0;border-top:1px solid var(--line);line-height:1.4}
+.sv small{display:block;font-size:15px;color:var(--mute)}
+
+.build{position:relative;border-radius:var(--r);overflow:hidden;margin-top:clamp(36px,4.5vw,64px);height:clamp(420px,48vw,660px)}
+.build img{object-position:100% 62%;transform:scale(1.42);transform-origin:100% 66%}
+.perks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
+.perks li{background:#fff;border-radius:20px;padding:20px;font-weight:500;line-height:1.3;letter-spacing:-.01em;min-height:104px;display:flex;align-items:end}
+
+.fh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:32px 0 20px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:#e6ece5;border-radius:26px;padding:4px}
+.seg button{border:0;color:#33463b}.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 3px #0b332426}
+#q{flex:0 1 320px;min-height:52px;border:1px solid transparent;background:#fff;border-radius:99px;padding:0 22px;font-size:16px;margin-left:auto}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.cards li{background:#fff;border-radius:24px;padding:26px;display:flex;flex-direction:column;scroll-margin-top:110px}
+.cards .fl{font-size:15px;color:var(--mute);margin-bottom:10px}
+.cards h3{font-size:21px;letter-spacing:-.025em;line-height:1.2;text-wrap:balance}
+.cards h3+p{color:var(--mute);margin-top:4px}
+.hrs{margin:20px 0;font-size:16px;line-height:1.5}
+.hrs span{display:block}
+.hrs .chip{display:flex;align-items:center;gap:8px;font-weight:500;margin-bottom:4px}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#c3cec5;flex:none}.chip.on::before{background:#22a861}
+.chip.on{color:var(--green)}
+.con{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;min-height:61px}
+.con a{text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.01em;padding:6px 0}.con a:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.con a.ml{font-size:15px;font-weight:400;overflow-wrap:anywhere}
+.mo{margin-left:auto;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--bg);cursor:pointer;font-size:15px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center}
+.con a.mo{font-size:15px;font-weight:500;padding:0 16px}
+.mo:hover{background:var(--mint)}
+#none{padding:40px 0;font-size:20px}
+dialog{width:min(640px,100% - 32px);max-height:min(84vh,820px);border:0;border-radius:var(--r);padding:clamp(24px,5vw,44px);color:var(--ink);box-shadow:0 40px 100px -20px #0b332480}
+dialog::backdrop{background:#0b3324a6}
+dialog h2{font-size:clamp(28px,4vw,38px);padding-right:52px;letter-spacing:-.035em;line-height:1.08}
+dialog .doc{color:var(--mute);margin:8px 0 22px}
+dialog .txt{display:flow-root}dialog .txt p+p{margin-top:14px}
+dialog img{float:right;width:150px;height:auto;border-radius:18px;margin:4px 0 14px 22px}dialog img.wide{float:none;width:280px;border-radius:0;margin:0 0 18px}
+dialog .f{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+#x{position:absolute;top:18px;right:18px;width:46px;height:46px;border:0;border-radius:50%;background:var(--bg);cursor:pointer}
+#x svg{display:block;margin:auto}
+
+.deal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--deep);color:#fff;border-radius:calc(var(--r) + 8px);overflow:hidden;min-height:560px}
+.deal .t{padding:clamp(28px,5vw,80px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;align-items:start}
+.deal .lead{color:#b7d0c2;margin-top:22px;max-width:30ch}
+.deal .leaf{position:relative;display:block}
+.deal .leaf img{position:absolute;top:clamp(36px,5vw,72px);left:50%;transform:translateX(-50%);width:min(78%,460px);height:auto;border-radius:14px;box-shadow:0 30px 80px -10px #00000080}
+
+.job .t{padding:clamp(28px,4.5vw,68px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(32px,6vw,96px)}
+.job ul{margin:28px 0}.job li{font-size:clamp(22px,2.4vw,32px);letter-spacing:-.03em;font-weight:500;padding:18px 0;border-top:1px solid var(--line)}.job li:last-child{border-bottom:1px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+
+.kon{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap)}
+.kon .tile{padding:clamp(28px,4vw,56px)}
+.kon dl{display:grid;gap:18px;margin-top:40px}
+.kon dt{font-size:15px;color:var(--mute)}.kon dd{font-size:20px;font-weight:500;letter-spacing:-.02em;line-height:1.35;overflow-wrap:anywhere}
+.kon dd a{text-decoration:none}.kon dd a:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.kon iframe{display:block;width:100%;height:100%;min-height:440px;border:0;border-radius:var(--r);background:#e3eae3}
+footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding:36px 4px 44px;font-size:15px;color:var(--mute)}
+
+@media(max-width:1060px){
+ #mb{display:inline-flex}
+ nav{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);flex-direction:column;background:#fff;border-radius:24px;padding:12px;box-shadow:0 24px 60px -16px #0b332466}
+ nav.open{display:flex}nav a{min-height:54px;font-size:20px;border-radius:16px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid{grid-template-columns:minmax(0,1fr)}.grid .ph{min-height:0;aspect-ratio:3/2}.grid .ph img{object-position:50% 45%}.stack{grid-template:auto/repeat(2,minmax(0,1fr))}
+ .perks{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ :root{--r:24px;--gap:12px}
+ .grid,.two,.sv,.deal,.job .t,.kon{grid-template-columns:minmax(0,1fr)}
+ .grid .ph{aspect-ratio:1/1}
+ .shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shots div{height:52vw}.shots div:first-child{grid-column:1/-1;height:64vw}
+ .deal .leaf{height:400px}.deal .leaf img{top:0}
+ #q{flex:1 1 100%;margin-left:0}
+}
+@media(max-width:600px){
+ .cards{grid-template-columns:minmax(0,1fr)}.cards li{padding:22px}
+ .perks{grid-template-columns:repeat(2,minmax(0,1fr))}.perks li{min-height:88px;padding:16px}
+ .sv ul{grid-template-columns:minmax(0,1fr)}
+ .call{display:none}.stack{grid-template:auto/minmax(0,1fr)}
+ .seg{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .build{height:96vw}
+ dialog img{width:112px;margin-left:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Preskočiť na obsah</a>
+<header class="w"><div class="bar">
+ <a class="logo" href="#uvod"><img src="img/logo.png" width="230" height="80" alt="Lekáreň Jazmín"></a>
+ <nav id="nav" aria-label="Hlavná navigácia"><a href="#lekaren">Lekáreň</a><a href="#centrum">Zdravotnícke centrum</a><a href="#akcie">Akcie</a><a href="#miesta">Voľné miesta</a><a href="#kontakt">Kontakt</a></nav>
+ <a class="btn call" href="tel:+421475812165">047/581 21 65</a>
+ <button id="mb" class="btn s" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+
+<main id="obsah">
+<section class="hero w" id="uvod">
+ <div class="top"><h1>Zdravie pre celú rodinu</h1><p class="lead">Lekáreň a všetky ambulancie pod jednou strechou, na Železničnej 23 v&nbsp;Rimavskej Sobote.</p></div>
+ <div class="grid">
+  <div class="tile ph"><img class="cover" src="img/tim-1.jpg" width="777" height="704" alt="Kolektív Lekárne Jazmín v zelených vestách pred regálmi s liekmi" fetchpriority="high"></div>
+  <div class="stack">
+   <div class="tile dark open" id="stav"><span class="lbl"><i class="dot"></i>Lekáreň Jazmín</span><p id="now">Po – Pia 7:00 – 16:30</p><div class="btm"><span>Po – Pia 7:00 – 16:30</span><a class="btn l" href="#kontakt">Ako k nám</a></div></div>
+   <form class="tile srch" id="hf" role="search"><label for="hq">Ku komu idete?</label><div class="field"><input id="hq" type="search" placeholder="Odbor alebo meno lekára" autocomplete="off"><button class="btn">Hľadať</button></div>
+    <div class="quick" id="quick"><button type="button">Detská</button><button type="button">Zubná</button><button type="button">Očná</button><button type="button">Gynekologická</button><button type="button">Interná</button></div></form>
+  </div>
+ </div>
+</section>
+
+<section class="sec w" id="lekaren">
+ <div class="two"><h2>Lekáreň a zdravotnícke potreby</h2>
+  <div class="prose">
+   <p class="lead">Lekáreň Jazmín v Rimavskej Sobote je moderná lekáreň neďaleko centra, v blízkosti autobusovej stanice. Lekáreň s mladým kolektívom vedie PharmDr. Zuzana Hizsnyanová.</p>
+   <p>Táto moderná bezbariérová lekáreň je súčasťou rozsiahlejšieho zdravotníckeho centra na Železničnej ulici č. 23, ktoré disponuje vlastným parkoviskom. Svojim klientom poskytujeme klasické lekárenské služby. Samozrejmosťou je výdaj liekov, zdravotníckych pomôcok a doplnkového sortimentu na lekársky predpis, resp. ich predaj. V lekárni Jazmín vám pripravíme a vyrobíme lieky podľa lekárskeho predpisu (IPLP).</p>
+   <p>Lekáreň je zaradená do siete služieb v Rimavskej Sobote. Hneď vedľa nájdete predajňu zdravotníckych potrieb so širokým sortimentom zdravotníckeho tovaru.</p>
+  </div></div>
+ <div class="shots"><div><img class="cover" src="img/vchod.jpg" width="1200" height="900" alt="Vchod do lekárne a predajne zdravotníckych potrieb z ulice" loading="lazy"></div><div><img class="cover" src="img/tim-2.jpg" width="668" height="695" alt="Štyri kolegyne z Lekárne Jazmín" loading="lazy" style="object-position:50% 25%"></div><div><img class="cover" src="img/kozmetika.jpg" width="900" height="1200" alt="Regál s kozmetikou v lekárni" loading="lazy" style="object-position:50% 70%"></div></div>
+ <div class="tile sv"><div><h3>Naše služby a sortiment</h3><img class="pt" src="img/partner.png" width="387" height="117" alt="Lekáreň Partner" loading="lazy"></div><ul><li>Výdaj humánnych liekov na lekársky predpis</li><li>Predaj humánnych liekov</li><li>Predaj doplnkového sortimentu</li><li>Príprava a výroba liekov podľa lekárskeho predpisu (IPLP)</li><li>Kojenecká a dojčenská výživa</li><li>Kozmetika a dentálna hygiena <small>Vichy, AA Kozmetika, Nivea, Bioderma a iné</small></li><li>Čaje</li><li>Homeopatiká</li><li>Vitamínové a minerálne prípravky</li><li>Výživové doplnky</li><li>Obväzový materiál, náplasti</li></ul></div>
+</section>
+
+<section class="sec w" id="centrum">
+ <div class="two"><h2>Zdravotnícke centrum</h2><p class="lead">Zdravotnícke centrum disponuje vlastným parkoviskom a ponúka široké spektrum zdravotných služieb a ambulancií, doplnené lekárňou a predajňou zdravotníckych potrieb, všetko v jednom objekte.</p></div>
+ <div class="build"><img class="cover" src="img/budova.jpg" width="1800" height="1350" alt="Budova zdravotníckeho centra Jazmín na Železničnej ulici" loading="lazy"></div>
+ <ul class="perks" aria-label="Profesionálne a komplexné služby"><li>Vlastné parkovisko</li><li>Bezbariérový prístup</li><li>Výťah</li><li>Široký rozsah ambulancií a špecialistov</li><li>Lekáreň priamo v objekte</li><li>Predajňa zdravotníckych potrieb</li></ul>
+</section>
+
+<section class="sec w" id="ambulancie">
+ <h2>Ambulancie a prevádzky</h2>
+ <div class="ctl"><div class="seg" id="seg" role="group" aria-label="Poschodie"><button type="button" data-f="" aria-pressed="true">Všetky</button><button type="button" data-f="0" aria-pressed="false">Prízemie</button><button type="button" data-f="1" aria-pressed="false">1. poschodie</button><button type="button" data-f="2" aria-pressed="false">2. poschodie</button></div>
+ <input id="q" type="search" placeholder="Hľadať odbor alebo lekára" aria-label="Hľadať odbor alebo lekára" autocomplete="off"></div>
+ <ul class="cards">
+  <li id="lekaren-jazmin" data-f="0" data-h="1-5 7:00-16:30"><span class="fl">Prízemie</span><h3>Lekáreň a zdravotnícke pomôcky Jazmín</h3><p>PharmDr. Zuzana Hizsnyanová</p><div class="hrs"><span>Po – Pia 7:00 – 16:30</span></div><div class="con"><a href="tel:+421475812165">047/581 21 65</a><a class="mo" href="#lekaren">O lekárni</a></div></li>
+  <li id="zdravotnicke-potreby" data-f="0" data-h="1-5 8:00-16:30"><span class="fl">Prízemie</span><h3>Zdravotnícke potreby</h3><p>Predajňa</p><div class="hrs"><span>Po – Pia 8:00 – 16:30</span></div><div class="con"><a href="tel:+421475633740">047/563 37 40</a><button class="mo" type="button">Viac</button></div><div class="txt" hidden><p>Predajňu zdravotníckych potrieb nájdete na prízemí budovy vedľa lekárne. Vchod je priamo z ulice.</p></div></li>
+  <li id="infektologicka-ambulancia" data-f="0" data-h="1-5 7:00-14:30"><span class="fl">Prízemie</span><h3>Infektologická ambulancia</h3><p>MUDr. Mária Krosnerová</p><div class="hrs"><span>Po – Pia 7:00 – 14:30</span><span>akútne prípady do 15:30</span></div><div class="con"><a href="tel:+421475011403">047/501 14 03</a><a href="tel:+421911777127">0911 777 127</a><button class="mo" type="button">Viac</button></div><div class="txt" hidden><p>Ambulancia sa zaoberá prevenciou, diagnostikou, liečbou a dispenzarizáciou infekčných ochorení, t. j. ochorení prenosných z človeka na človeka, parazitárnych ochorení, ako aj vírusových či plesňových ochorení.</p><p>Poskytujeme komplexnú starostlivosť po pohryzení zvieraťom (pes, mačka, líška atď.) a očkovanie proti besnote. Ďalej poskytujeme diagnostiku a liečbu po uštipnutí kliešťom, tzv. zaklieštení.</p><p><b>Na vyšetrenie je potrebné vopred sa objednať. Akútne prípady budú vybavené okamžite.</b></p></div></li>
+  <li id="prakticky-lekar" data-f="0" data-h="1235 7:30-12:30;4 7:30-10:30 11:00-14:00"><span class="fl">Prízemie</span><h3>Praktický lekár pre dospelých</h3><p>MUDr. Jana Wirtschafterová, MPH</p><div class="hrs"><span>Po – St, Pia 7:30 – 12:30</span><span>Št 7:30 – 10:30 a 11:00 – 14:00</span></div><div class="con"><a href="tel:+421475633094">047/563 30 94</a></div></li>
+  <li id="detska-ambulancia" data-f="1" data-h="14 6:30-11:00;2 6:30-12:00 12:30-17:00;3 6:30-9:00;5 6:30-12:00 12:30-14:00"><span class="fl">1. poschodie</span><h3>Detská ambulancia</h3><p>MUDr. Anita Mančušková</p><div class="hrs"><span>Po 6:30 – 11:00</span><span>Ut 6:30 – 12:00 a 12:30 – 17:00</span><span>St 6:30 – 9:00</span><span>Št 6:30 – 11:00</span><span>Pia 6:30 – 12:00 a 12:30 – 14:00</span></div><div class="con"><a href="tel:+421915185794">0915 185 794</a><button class="mo" type="button">Viac</button></div><div class="txt" hidden><p>Ambulancia praktického lekára pre deti a dorast sa zaoberá prevenciou, diagnostikou a liečbou pacientov do veku 26 rokov.</p></div></li>
+  <li id="ocna-ambulancia" data-f="1" data-h="1-5 7:30-13:30 14:00-16:00"><span class="fl">1. poschodie</span><h3>Očná ambulancia</h3><p>MUDr. Adriana Tóthová</p><div class="hrs"><span>Po – Pia 7:30 – 13:30 a 14:00 – 16:00</span></div><div class="con"><a href="tel:+421475634483">047/563 44 83</a></div></li>
+  <li id="reumatologicka-ambulancia" data-f="1" data-h="1-5 7:30-14:30"><span class="fl">1. poschodie</span><h3>Reumatologická ambulancia, denzitometria</h3><p>MUDr. Viola Husárová</p><div class="hrs"><span>Po – Pia 7:30 – 14:30</span></div><div class="con"><a href="tel:+421475634646">047/563 46 46</a><button class="mo" type="button">Viac</button></div><div class="txt" hidden><p>Reumatologická ambulancia sa zameriava na diagnostiku a liečbu dospelých pacientov trpiacich ochoreniami pohybového aparátu. Poskytuje i možnosť denzitometrického vyšetrenia v priestoroch zdravotného strediska Jazmín.</p></div></li>
+  <li id="usno-nosno-krcna-ambulancia" data-f="1" data-h="1-5 7:30-12:00 13:00-14:00"><span class="fl">1. poschodie</span><h3>Ušno-nosno-krčná ambulancia</h3><p>MUDr. Hayatullah Azimi</p><div class="hrs"><span>Po – Pia 7:30 – 12:00 a 13:00 – 14:00</span></div><div class="con"><a href="tel:+421907255375">0907 255 375</a><button class="mo" type="button">Viac</button></div><div class="txt" hidden><img src="img/orl.jpg" width="297" height="591" alt="MUDr. Hayatullah Azimi v ordinácii" loading="lazy"><p>Ušno-nosno-krčná ambulancia disponuje nadštandardným prístrojovým vybavením, ktoré je zárukou primárnej komplexnej odbornej starostlivosti o našich pacientov všetkých vekových kategórií bez obmedzenia.</p><p><b>Na vyšetrenie sa telefonicky na určitý čas neobjednáva.</b> Prosíme pacientov, aby sa na vyšetrenie a ošetrenie hlásili osobne každý deň do 10:00 hod. Časenku vám osobne pridelí sestrička pri návšteve.</p></div></li>
+  <li id="endokrinologicka-ambulancia" data-f="1" data-h="1-5 7:00-12:00 12:30-15:30"><span class="fl">1. poschodie</span><h3>Endokrinologická a diabetologická ambulancia</h3><p>MUDr. Jana Horváth-Berčíková</p><div class="hrs"><span>Endokrinológia: St, Št, Pia 7:00 – 12:00 a 12:30 – 15:30</span><span>Diabetológia, poruchy látkovej premeny a výživy: Po, Ut 7:00 – 12:00 a 12:30 – 15:30</span></div><div class="con"><a href="tel:+421918110426">0918 110 426</a><a class="ml" href="mailto:ambulanciaRS1@gmail.com">ambulanciaRS1@gmail.com</a></div></li>
+  <li id="interna-ambulancia" data-f="1" data-h="1-5 8:00-14:00"><span class="fl">1. poschodie</span><h3>Interná ambulancia</h3><p>MUDr. Judita Lennerová</p><div class="hrs"><span>Po – Pia 8:00 – 14:00</span></div><div class="con"><a href="tel:+421475811045">047/581 10 45</a><button class="mo" type="button">Viac</button></div><div class="txt" hidden><p>V internej ambulancii sa vykonávajú interné vyšetrenia pacientov trpiacich na srdcovo-cievne ochorenia, predoperačné vyšetrenia, 24-hodinové monitorovanie krvného tlaku, ako aj EKG.</p></div></li>
+  <li id="gynekologicko-porodnicka-ambulancia" data-f="2" data-h="25 7:30-11:30 12:00-16:00;4 7:30-12:30"><span class="fl">2. poschodie</span><h3>Gynekologicko-pôrodnícka ambulancia</h3><p>MUDr. Patrik Horváth</p><div class="hrs"><span>Ut, Pia 7:30 – 11:30 a 12:00 – 16:00</span><span>Št 7:30 – 12:30</span></div><div class="con"><a href="tel:+421918110519">0918 110 519</a><button class="mo" type="button">Viac</button></div><div class="txt" hidden><img class="wide" src="img/gynarin.png" width="822" height="276" alt="Gynarin, súkromná gynekologicko-pôrodnícka ambulancia" loading="lazy"><p>Lekár: MUDr. Patrik Horváth MBA., MPH., DSc.<br>Sestry: Katarína Kojnoková, Silvia Töreová</p><p><b>Ambulancia Fiľakovo</b><br>Po, St 7:30 – 11:30 a 12:00 – 16:00<br>Št 13:00 – 16:00<br>Telefón: <a href="tel:+421474382722">047/438 27 22</a></p></div></li>
+  <li id="gynekologicka-ambulancia" data-f="2" data-h="1-5 8:00-15:00"><span class="fl">2. poschodie</span><h3>Gynekologická ambulancia</h3><p>MUDr. Igor Bornay</p><div class="hrs"><span>Po – Pia 8:00 – 15:00</span><span>štvrtok je vyhradený pre tehotenskú poradňu</span></div><div class="con"><a href="tel:+421475631717">047/563 17 17</a><button class="mo" type="button">Viac</button></div><div class="txt" hidden><p>Gynekologická ambulancia poskytuje liečebno-preventívnu starostlivosť v odbore gynekológia a pôrodníctvo. Zahŕňa prenatálnu starostlivosť – starostlivosť o fyziologickú a rizikovú graviditu.</p><p>V gynekologickej starostlivosti kladieme dôraz na prevenciu, preventívne gynekologické prehliadky, ktoré sú plne hradené zdravotnými poisťovňami a ktoré sú zamerané na včasné vyhľadávanie nádorových ochorení. Ponúkame moderné formy antikoncepcie s nízkymi dávkami hormónov, taktiež antikoncepčné telieska. Riešime otázky plánovaného rodičovstva, problematiku sterility a infertility žien. V období klimaktéria ťažkosti žien pomáhame prekonávať vhodnou hormonálnou substitučnou liečbou.</p></div></li>
+  <li id="vseobecny-lekar-szokeova" data-f="2" data-h="1-5 7:00-12:00 12:30-15:30"><span class="fl">2. poschodie</span><h3>Všeobecný lekár pre dospelých</h3><p>MUDr. Emília Szökeová</p><div class="hrs"><span>Po – Pia 7:00 – 12:00 a 12:30 – 15:30</span></div><div class="con"><a href="tel:+421475633638">047/563 36 38</a></div></li>
+  <li id="zubna-ambulancia" data-f="2" data-h="1-5 7:30-14:30"><span class="fl">2. poschodie</span><h3>Zubná ambulancia, dentálna hygiena</h3><p>MUDr. František Kurák</p><div class="hrs"><span>Po – Pia 7:30 – 14:30</span></div><div class="con"><a href="tel:+421908652162">0908 652 162</a></div></li>
+  <li id="vseobecny-lekar-dudas" data-f="2" data-h=""><span class="fl">2. poschodie</span><h3>Ambulancia všeobecného lekára pre dospelých</h3><p>MUDr. Oliver Dudáš</p><div class="hrs"><span>Ordinačné hodiny a telefón zatiaľ nie sú zverejnené.</span></div></li>
+ </ul>
+ <p id="none" role="status" hidden>Nič sme nenašli. Skúste iné slovo, napríklad odbor alebo priezvisko lekára.</p>
+</section>
+
+<section class="sec w" id="akcie"><div class="deal">
+ <div class="t"><div><h2>Nezmeškajte aktuálne akcie</h2><p class="lead">V Lekárni Jazmín tento mesiac môžete nakúpiť skutočne výhodne.</p></div><a class="btn l" href="dokumenty/akciovy-letak.pdf" target="_blank" rel="noopener">Otvoriť leták (PDF)</a></div>
+ <a class="leaf" href="dokumenty/akciovy-letak.pdf" target="_blank" rel="noopener"><img src="img/letak.jpg" width="635" height="900" alt="Titulná strana akciového letáka Lekáreň Partner" loading="lazy"></a>
+</div></section>
+
+<section class="sec w" id="miesta"><div class="job">
+ <div class="tile t"><h2>Voľné pracovné miesta</h2><div><p class="lead">Radi prijmeme do zamestnania:</p>
+  <ul><li>Farmaceut (VŠ)</li><li>Farmaceutický laborant (SŠ)</li></ul>
+  <p style="max-width:52ch;color:var(--mute);margin-bottom:24px">Pracovný pohovor si môžete dohodnúť na tel. čísle 0905 514 817 alebo napíšte e-mail na ciprus@rsnet.sk.</p>
+  <div class="acts"><a class="btn" href="tel:+421905514817">0905 514 817</a><a class="btn s" href="mailto:ciprus@rsnet.sk">Napísať e-mail</a></div></div></div>
+</div></section>
+
+<section class="sec w" id="kontakt"><div class="kon">
+ <div class="tile"><h2>Tešíme sa na vašu návštevu</h2>
+  <dl><div><dt>Adresa</dt><dd>Železničná 23<br>979 01 Rimavská Sobota</dd></div>
+  <div><dt>Lekáreň</dt><dd><a href="tel:+421475812165">047/581 21 65 – 6</a></dd></div>
+  <div><dt>Zdravotnícke potreby</dt><dd><a href="tel:+421475633740">047/563 37 40</a></dd></div>
+  <div><dt>E-mail</dt><dd><a href="mailto:lekarenjazmin@rsnet.sk">lekarenjazmin@rsnet.sk</a></dd></div>
+  <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=100057378861529" target="_blank" rel="noopener">Lekáreň Jazmín</a></dd></div></dl></div>
+ <iframe title="Mapa: Lekáreň Jazmín, Železničná 23, Rimavská Sobota" src="https://www.google.com/maps?q=lek%C3%A1re%C5%88+jazm%C3%ADn+Rimavsk%C3%A1+Sobota&z=17&output=embed" loading="lazy"></iframe>
+</div></section>
+</main>
+<footer class="w"><span>© REN-MED s.r.o.</span><span>Železničná 23, Rimavská Sobota</span></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><button id="x" type="button" aria-label="Zavrieť"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><h2 id="dt"></h2><p class="doc" id="dd"></p><div class="txt" id="db"></div><div class="f" id="df"></div></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* menu na mobile */
+const menu=o=>{$('nav').classList.toggle('open',o);$('mb').setAttribute('aria-expanded',o);$('mb').textContent=o?'Zavrieť':'Menu'};
+$('mb').onclick=()=>menu(!$('nav').classList.contains('open'));
+$('nav').onclick=()=>menu(false);
+onkeydown=e=>{if(e.key==='Escape')menu(false)};
+
+/* hľadanie a poschodia, funguje aj bez diakritiky */
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const rows=[...document.querySelectorAll('.cards li[data-h]')].map(el=>({el,f:el.dataset.f,t:norm(el.querySelector('h3').textContent+' '+el.querySelector('h3+p').textContent+' '+(el.querySelector('.txt')?.textContent||''))}));
+let fl='';
+const filter=()=>{const w=norm($('q').value).split(/\s+/).filter(Boolean);let n=0;
+ for(const r of rows){const ok=(!fl||r.f===fl)&&w.every(x=>r.t.includes(x));r.el.hidden=!ok;n+=ok}
+ for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.f===fl);
+ $('none').hidden=n>0};
+$('q').oninput=filter;
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b){fl=b.dataset.f;filter()}};
+const jump=v=>{fl='';$('q').value=v;filter();$('ambulancie').scrollIntoView()};
+$('hf').onsubmit=e=>{e.preventDefault();jump($('hq').value)};
+$('quick').onclick=e=>{const b=e.target.closest('button');if(b)jump(b.textContent)};
+
+/* okno s podrobnosťami */
+document.querySelector('.cards').onclick=e=>{const b=e.target.closest('button.mo');if(!b)return;const li=b.closest('li');
+ $('dt').textContent=li.querySelector('h3').textContent;$('dd').textContent=li.querySelector('h3+p').textContent;
+ $('db').innerHTML=li.querySelector('.txt').innerHTML;
+ $('df').replaceChildren(...[...li.querySelectorAll('.con a[href^=tel]')].map((a,i)=>{const c=a.cloneNode(true);c.className=i?'btn s':'btn';return c}));
+ $('dlg').showModal();$('dlg').scrollTop=0};
+$('x').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg')){const r=$('dlg').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('dlg').close()}};
+
+/* dnešné hodiny. data-h: dni (1 = pondelok) a časy, skupiny oddelené bodkočiarkou */
+const HOL=['1-1','1-6','5-1','5-8','7-5','8-29','9-15','11-1','12-24','12-25','12-26']; // sviatky mesiac-deň, Veľká noc sa počíta
+const easter=y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((8*b+13)/25|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,t=h+l-7*m+114;return Date.UTC(y,(t/31|0)-1,t%31+1)};
+const hol=d=>{const s=easter(d.getUTCFullYear());return HOL.includes(`${d.getUTCMonth()+1}-${d.getUTCDate()}`)||+d===s-2*864e5||+d===s+864e5};
+const min=s=>{const [h,m]=s.split(':');return h*60+ +m};
+const slots=(h,day)=>{for(const g of h.split(';')){const [d,...t]=g.trim().split(' ');if(d==='1-5'?day>0&&day<6:d.includes(day))return t.map(x=>x.split('-'))}return[]};
+const DAY=['v nedeľu','v pondelok','v utorok','v stredu','vo štvrtok','v piatok','v sobotu'];
+const tick=()=>{
+ const p={};for(const x of new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Bratislava',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()))p[x.type]=+x.value;
+ const d=new Date(Date.UTC(p.year,p.month-1,p.day)),t=p.hour*60+p.minute,H=hol(d);
+ for(const {el} of rows){const h=el.dataset.h;if(!h)continue;
+  const s=H?[]:slots(h,d.getUTCDay()),on=s.find(([a,b])=>t>=min(a)&&t<min(b)),nx=s.find(([a])=>t<min(a));
+  let c=el.querySelector('.chip');if(!c){c=document.createElement('span');el.querySelector('.hrs').prepend(c)}
+  c.className='chip'+(on?' on':'');c.textContent=on?`Otvorené do ${on[1]}`:nx?`Dnes od ${nx[0]}`:H?'Dnes je sviatok':s.length?'Dnes už zatvorené':'Dnes zatvorené'}
+ const h=$('lekaren-jazmin').dataset.h,s=H?[]:slots(h,d.getUTCDay()),on=s.find(([a,b])=>t>=min(a)&&t<min(b)),nx=s.find(([a])=>t<min(a));
+ let m;if(on)m=`Lekáreň je otvorená do ${on[1]}`;else if(nx)m=`Lekáreň dnes otvárame o ${nx[0]}`;
+ else{let n=d,i=0;do{n=new Date(+n+864e5);i++}while(hol(n)||!slots(h,n.getUTCDay()).length);m=`Lekáreň je zatvorená, otvárame ${i===1?'zajtra':DAY[n.getUTCDay()]} o ${slots(h,n.getUTCDay())[0][0]}`}
+ $('now').textContent=m.replace(/ (v|vo|o) /g,' $1\u00a0');$('stav').classList.toggle('on',!!on)};
+tick();setInterval(tick,6e4);
+}
+</script>
+</body>
+</html>
